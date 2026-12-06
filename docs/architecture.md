@@ -75,6 +75,12 @@ CREATE TABLE IF NOT EXISTS facilities (
   status       TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','paused','closed')),
   tags         TEXT,                      -- JSON 配列（例: ["DPA対象","身長制限"]）
   note         TEXT,
+  official_copy TEXT,                     -- 公式サイトの紹介文（改変しない）
+  source_url   TEXT,                      -- 紹介文・情報の出典ページ
+  duration     TEXT,                      -- 所要時間（例: 約6分30秒）
+  capacity     INTEGER,                   -- 定員
+  dpa          INTEGER NOT NULL DEFAULT 0, -- ディズニー・プレミアアクセス対象
+  pause_from   TEXT, pause_to TEXT,       -- 休止期間
   verified_at  TEXT NOT NULL,             -- 情報を確認した日
   updated_at   TEXT NOT NULL,
   updated_by   TEXT
