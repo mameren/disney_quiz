@@ -116,5 +116,89 @@ export const facilities = [
   { id: 'tds_r18', name: 'セバスチャンのカリプソキッチン', park: 'sea', area: 'マーメイドラグーン', waitTime: 'medium', type: 'restaurant', priceRange: 1, prioritySeating: false },
   { id: 'tds_r19', name: 'スナグリーダックリング', park: 'sea', area: 'ファンタジースプリングス', waitTime: 'long', type: 'restaurant', priceRange: 1, prioritySeating: false },
   { id: 'tds_r20', name: 'ルックアウト・クックアウト', park: 'sea', area: 'ファンタジースプリングス', waitTime: 'long', type: 'restaurant', priceRange: 1, prioritySeating: false },
-  { id: 'tds_r21', name: 'アレンデール・ロイヤルバンケット', park: 'sea', area: 'ファンタジースプリングス', waitTime: 'long', type: 'restaurant', priceRange: 2, prioritySeating: false }
+  { id: 'tds_r21', name: 'アレンデール・ロイヤルバンケット', park: 'sea', area: 'ファンタジースプリングス', waitTime: 'long', type: 'restaurant', priceRange: 2, prioritySeating: false },
+
+  // --- Walt Disney World Magic Kingdom Attractions ---
+  { id: 'wdw_mk_1',  name: 'セブン・ドワーフス・マイン・トレイン',                  park: 'wdw_mk', area: 'ファンタジーランド',          waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_mk_2',  name: 'スペース・マウンテン',                                 park: 'wdw_mk', area: 'トゥモローランド',            waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_mk_3',  name: 'ビッグ・サンダー・マウンテン・レイルロード',           park: 'wdw_mk', area: 'フロンティアランド',          waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_mk_4',  name: 'ティアナのバイユー・アドベンチャー',                   park: 'wdw_mk', area: 'フロンティアランド',          waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_mk_5',  name: 'ピーター・パンのフライト',                             park: 'wdw_mk', area: 'ファンタジーランド',          waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_mk_6',  name: 'ホーンテッド・マンション',                             park: 'wdw_mk', area: 'リバティ・スクエア',          waitTime: 'medium', type: 'attraction' },
+  { id: 'wdw_mk_7',  name: 'ジャングル・クルーズ',                                 park: 'wdw_mk', area: 'アドベンチャーランド',        waitTime: 'medium', type: 'attraction' },
+  { id: 'wdw_mk_8',  name: 'パイレーツ・オブ・カリビアン',                         park: 'wdw_mk', area: 'アドベンチャーランド',        waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_mk_9',  name: 'イッツ・ア・スモールワールド',                         park: 'wdw_mk', area: 'ファンタジーランド',          waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_mk_10', name: 'バズ・ライトイヤーのスペース・レンジャー・スピン',     park: 'wdw_mk', area: 'トゥモローランド',            waitTime: 'medium', type: 'attraction' },
+  { id: 'wdw_mk_11', name: 'アンダー・ザ・シー〜リトル・マーメイドの冒険',         park: 'wdw_mk', area: 'ファンタジーランド',          waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_mk_12', name: 'ダンボ・ザ・フライング・エレファント',                 park: 'wdw_mk', area: 'ストーリーブック・サーカス', waitTime: 'medium', type: 'attraction' },
+  { id: 'wdw_mk_13', name: 'ザ・バーンストーマー',                                 park: 'wdw_mk', area: 'ストーリーブック・サーカス', waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_mk_14', name: 'マッド・ティー・パーティー',                           park: 'wdw_mk', area: 'ファンタジーランド',          waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_mk_15', name: 'モンスターズ・インク・ラフ・フロア',                   park: 'wdw_mk', area: 'トゥモローランド',            waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_mk_16', name: 'カントリー・ベア・ジャンボリー',                       park: 'wdw_mk', area: 'フロンティアランド',          waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_mk_17', name: 'ウォルト・ディズニー・ワールド・レイルロード',         park: 'wdw_mk', area: 'メイン・ストリートU.S.A.',   waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_mk_18', name: 'トゥモローランド・スピードウェイ',                     park: 'wdw_mk', area: 'トゥモローランド',            waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_mk_19', name: 'トロン ライトサイクル / ラン',                         park: 'wdw_mk', area: 'トゥモローランド',            waitTime: 'long',   type: 'attraction' },
+
+  // --- Walt Disney World Magic Kingdom Restaurants ---
+  { id: 'wdw_mk_r1', name: 'ビー・アワ・ゲスト・レストラン',   park: 'wdw_mk', area: 'ファンタジーランド',        waitTime: 'long',   type: 'restaurant', priceRange: 2, prioritySeating: true },
+  { id: 'wdw_mk_r2', name: 'シンデレラ城・ロイヤル・テーブル', park: 'wdw_mk', area: 'ファンタジーランド',        waitTime: 'long',   type: 'restaurant', priceRange: 3, prioritySeating: true },
+  { id: 'wdw_mk_r3', name: 'リバティ・ツリー・タバーン',       park: 'wdw_mk', area: 'リバティ・スクエア',        waitTime: 'medium', type: 'restaurant', priceRange: 2, prioritySeating: true },
+  { id: 'wdw_mk_r4', name: 'クリスタル・パレス',               park: 'wdw_mk', area: 'メイン・ストリートU.S.A.', waitTime: 'medium', type: 'restaurant', priceRange: 2, prioritySeating: true },
+  { id: 'wdw_mk_r5', name: 'ペコス・ビル・カフェ',             park: 'wdw_mk', area: 'フロンティアランド',        waitTime: 'short',  type: 'restaurant', priceRange: 1, prioritySeating: false },
+  { id: 'wdw_mk_r6', name: 'コロンビア・ハーバー・ハウス',     park: 'wdw_mk', area: 'リバティ・スクエア',        waitTime: 'short',  type: 'restaurant', priceRange: 1, prioritySeating: false },
+
+  // --- Walt Disney World EPCOT Attractions ---
+  { id: 'wdw_epcot_1',  name: 'ガーディアンズ・オブ・ギャラクシー：コズミック・リワインド',               park: 'wdw_epcot', area: 'ワールド・ディスカバリー',           waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_epcot_2',  name: 'テスト・トラック',                                                         park: 'wdw_epcot', area: 'ワールド・ディスカバリー',           waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_epcot_3',  name: 'ソアリン・アラウンド・ザ・ワールド',                                       park: 'wdw_epcot', area: 'ワールド・ネイチャー',               waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_epcot_4',  name: 'フローズン・エバー・アフター',                                             park: 'wdw_epcot', area: 'ワールド・ショーケース (ノルウェー)', waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_epcot_5',  name: 'レミーのラタトゥイユ・アドベンチャー',                                     park: 'wdw_epcot', area: 'ワールド・セレブレーション',         waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_epcot_6',  name: 'ミッション：スペース',                                                     park: 'wdw_epcot', area: 'ワールド・ディスカバリー',           waitTime: 'medium', type: 'attraction' },
+  { id: 'wdw_epcot_7',  name: 'スペースシップ・アース',                                                   park: 'wdw_epcot', area: 'ワールド・セレブレーション',         waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_epcot_8',  name: 'リビング・ウィズ・ザ・ランド',                                             park: 'wdw_epcot', area: 'ワールド・ネイチャー',               waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_epcot_9',  name: 'タートル・トーク・ウィズ・クラッシュ',                                     park: 'wdw_epcot', area: 'ワールド・ネイチャー',               waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_epcot_10', name: 'ジャーニー・イントゥ・イマジネーション・ウィズ・フィジメント',             park: 'wdw_epcot', area: 'ワールド・セレブレーション',         waitTime: 'short',  type: 'attraction' },
+
+  // --- Walt Disney World EPCOT Restaurants ---
+  { id: 'wdw_epcot_r1', name: 'ル・セリエ・ステーキハウス',               park: 'wdw_epcot', area: 'ワールド・ショーケース (カナダ)',    waitTime: 'long',   type: 'restaurant', priceRange: 3, prioritySeating: true },
+  { id: 'wdw_epcot_r2', name: 'ヴィア・ナポリ・リストランテ・エ・ピッツェリア', park: 'wdw_epcot', area: 'ワールド・ショーケース (イタリア)', waitTime: 'medium', type: 'restaurant', priceRange: 2, prioritySeating: true },
+  { id: 'wdw_epcot_r3', name: 'スペース220レストラン',                     park: 'wdw_epcot', area: 'ワールド・ディスカバリー',           waitTime: 'long',   type: 'restaurant', priceRange: 3, prioritySeating: true },
+  { id: 'wdw_epcot_r4', name: 'バイエルガルテン・レストラン',               park: 'wdw_epcot', area: 'ワールド・ショーケース (ドイツ)',   waitTime: 'medium', type: 'restaurant', priceRange: 2, prioritySeating: true },
+  { id: 'wdw_epcot_r5', name: 'コーラル・リーフ・レストラン',               park: 'wdw_epcot', area: 'ワールド・ネイチャー',               waitTime: 'medium', type: 'restaurant', priceRange: 2, prioritySeating: true },
+  { id: 'wdw_epcot_r6', name: 'ワールド・ショーケース・フードブース',       park: 'wdw_epcot', area: 'ワールド・ショーケース',             waitTime: 'short',  type: 'restaurant', priceRange: 1, prioritySeating: false },
+
+  // --- Walt Disney World Hollywood Studios Attractions ---
+  { id: 'wdw_hs_1', name: 'スター・ウォーズ：ライズ・オブ・ザ・レジスタンス',          park: 'wdw_hs', area: 'スター・ウォーズ：ギャラクシーズ・エッジ', waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_hs_2', name: 'ミレニアム・ファルコン：スマグラーズ・ラン',                park: 'wdw_hs', area: 'スター・ウォーズ：ギャラクシーズ・エッジ', waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_hs_3', name: 'スリンキー・ドッグ・ダッシュ',                              park: 'wdw_hs', area: 'トイ・ストーリー・ランド',               waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_hs_4', name: 'タワー・オブ・テラー',                                      park: 'wdw_hs', area: 'サンセット・ブールバード',               waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_hs_5', name: 'ロックン・ローラーコースター',                               park: 'wdw_hs', area: 'サンセット・ブールバード',               waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_hs_6', name: 'ミッキー＆ミニーのランナウェイ・レイルウェイ',              park: 'wdw_hs', area: 'グランド・アベニュー',                   waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_hs_7', name: 'トイ・ストーリー・マニア！',                                park: 'wdw_hs', area: 'トイ・ストーリー・ランド',               waitTime: 'medium', type: 'attraction' },
+  { id: 'wdw_hs_8', name: 'エイリアン・スワーリング・ソーサーズ',                      park: 'wdw_hs', area: 'トイ・ストーリー・ランド',               waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_hs_9', name: 'インディ・ジョーンズ・エピック・スタント・スペクタキュラー', park: 'wdw_hs', area: 'エコー・レイク',                        waitTime: 'short',  type: 'attraction' },
+
+  // --- Walt Disney World Hollywood Studios Restaurants ---
+  { id: 'wdw_hs_r1', name: 'オガズ・カンティーナ',                    park: 'wdw_hs', area: 'スター・ウォーズ：ギャラクシーズ・エッジ', waitTime: 'long',   type: 'restaurant', priceRange: 2, prioritySeating: true },
+  { id: 'wdw_hs_r2', name: '50sプライム・タイム・カフェ',              park: 'wdw_hs', area: 'エコー・レイク',                         waitTime: 'medium', type: 'restaurant', priceRange: 2, prioritySeating: true },
+  { id: 'wdw_hs_r3', name: 'ハリウッド・ブラウン・ダービー',           park: 'wdw_hs', area: 'ハリウッド・ブールバード',               waitTime: 'long',   type: 'restaurant', priceRange: 3, prioritySeating: true },
+  { id: 'wdw_hs_r4', name: 'サイファイ・ドライブイン・シアター',       park: 'wdw_hs', area: 'グランド・アベニュー',                   waitTime: 'medium', type: 'restaurant', priceRange: 2, prioritySeating: true },
+  { id: 'wdw_hs_r5', name: 'ドッキング・ベイ7フード・アンド・カーゴ', park: 'wdw_hs', area: 'スター・ウォーズ：ギャラクシーズ・エッジ', waitTime: 'short',  type: 'restaurant', priceRange: 1, prioritySeating: false },
+
+  // --- Walt Disney World Animal Kingdom Attractions ---
+  { id: 'wdw_ak_1', name: 'アバター・フライト・オブ・パッセージ',         park: 'wdw_ak', area: 'パンドラ',                   waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_ak_2', name: 'ナ・ヴィ・リバー・ジャーニー',                 park: 'wdw_ak', area: 'パンドラ',                   waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_ak_3', name: 'エクスペディション・エバレスト',                park: 'wdw_ak', area: 'アジア',                     waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_ak_4', name: 'キリマンジャロ・サファリ',                      park: 'wdw_ak', area: 'アフリカ',                   waitTime: 'long',   type: 'attraction' },
+  { id: 'wdw_ak_5', name: 'ダイナソー',                                    park: 'wdw_ak', area: 'ダイノランドU.S.A.',          waitTime: 'medium', type: 'attraction' },
+  { id: 'wdw_ak_6', name: 'カーリ・リバー・ラピッズ',                      park: 'wdw_ak', area: 'アジア',                     waitTime: 'medium', type: 'attraction' },
+  { id: 'wdw_ak_7', name: 'マハラジャ・ジャングル・トレック',              park: 'wdw_ak', area: 'アジア',                     waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_ak_8', name: 'ゴリラ・フォールズ・エクスプロレーション・トレイル', park: 'wdw_ak', area: 'アフリカ',              waitTime: 'short',  type: 'attraction' },
+  { id: 'wdw_ak_9', name: 'ワイルドライフ・エクスプレス・トレイン',        park: 'wdw_ak', area: 'アフリカ',                   waitTime: 'short',  type: 'attraction' },
+
+  // --- Walt Disney World Animal Kingdom Restaurants ---
+  { id: 'wdw_ak_r1', name: 'タスカー・ハウス・レストラン',      park: 'wdw_ak', area: 'アフリカ',                   waitTime: 'long',   type: 'restaurant', priceRange: 2, prioritySeating: true },
+  { id: 'wdw_ak_r2', name: 'ティフィンズ',                      park: 'wdw_ak', area: 'ディスカバリー・アイランド', waitTime: 'long',   type: 'restaurant', priceRange: 3, prioritySeating: true },
+  { id: 'wdw_ak_r3', name: 'ヤク＆イエティ・レストラン',        park: 'wdw_ak', area: 'アジア',                     waitTime: 'medium', type: 'restaurant', priceRange: 2, prioritySeating: true },
+  { id: 'wdw_ak_r4', name: 'フレーム・ツリー・バーベキュー',    park: 'wdw_ak', area: 'ディスカバリー・アイランド', waitTime: 'short',  type: 'restaurant', priceRange: 1, prioritySeating: false },
 ];

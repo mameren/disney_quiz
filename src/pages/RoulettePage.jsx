@@ -342,7 +342,7 @@ const RoulettePage = () => {
                     className={`action-btn-large ${isSpinning ? 'spinning' : ''}`}
                     onClick={handleSpin}
                     disabled={isSpinning}
-                >
+                >~
                     {isSpinning ? 'SPINNING...' : '🎰 START!'}
                 </button>
 

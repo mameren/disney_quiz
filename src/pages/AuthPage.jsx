@@ -37,17 +37,29 @@ export default function AuthPage() {
       ),
     ]);
 
-  const handleGoogleLogin = async () => {
+const handleGoogleLogin = async () => {
     setError('');
     setLoading(true);
     try {
-      await withTimeout(
-        authClient.signIn.social({ provider: 'google', callbackURL: '/' })
-      );
-      // Google はリダイレクトするので通常ここには到達しない
+      // タイムアウトを外し、純粋に結果を待つ
+      const result = await authClient.signIn.social({
+        provider: 'google',
+        callbackURL: '/'
+      });
+
+      // 🚨 ポイント：ライブラリが例外を投げず、エラーオブジェクトを返してきた場合を捕まえる
+      if (result?.error) {
+        console.error("Google Auth Error:", result.error);
+        setError(`エラー: ${result.error.message || 'バックエンドの設定を確認してください'}`);
+        setLoading(false); // ローディングを解除して画面を戻す
+        return;
+      }
+
+      // ※正常ならここで自動的にGoogleへリダイレクトされます
     } catch (err) {
-      setError(err.message || 'Googleログインに失敗しました');
-      setLoading(false);
+      console.error("Network/Catch Error:", err);
+      setError(err.message || '通信エラーが発生しました');
+      setLoading(false); // 例外発生時もローディングを解除
     }
   };
 

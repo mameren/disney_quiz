@@ -1,14 +1,7 @@
-import { createClient } from '@libsql/client';
-
-function getClient() {
-  return createClient({
-    url: process.env.TURSO_DATABASE_URL,
-    authToken: process.env.TURSO_AUTH_TOKEN,
-  });
-}
+import { turso } from './lib/turso.js';
 
 export default async function handler(req, res) {
-  const client = getClient();
+  const client = turso;
 
   await client.execute(`
     CREATE TABLE IF NOT EXISTS quiz_history (

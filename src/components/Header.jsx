@@ -9,9 +9,9 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: 'クイズ', path: '/quiz' },
+    { label: '事前準備', path: '/todo' },
     { label: 'ルーレット', path: '/roulette' },
-    { label: 'プラン作成', path: '/plan' },
+    { label: 'クイズ', path: '/quiz' },
     ...(session?.user ? [{ label: '成績', path: '/stats' }] : []),
   ];
 
