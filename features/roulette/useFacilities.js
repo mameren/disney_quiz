@@ -32,7 +32,9 @@ export function useFacilities() {
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
       .then((rows) => {
         if (cancelled) return;
-        setFacilities(rows.length ? rows.map(toLegacy) : fallbackFacilities);
+        // Only facilities operating now are spin candidates (paused / upcoming are excluded).
+        const open = rows.filter((row) => row.status === 'open');
+        setFacilities(open.length ? open.map(toLegacy) : fallbackFacilities);
       })
       .catch((err) => {
         if (cancelled) return;

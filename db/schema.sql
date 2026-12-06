@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS facilities (
   area             TEXT NOT NULL,
   category         TEXT NOT NULL CHECK (category IN ('attraction','restaurant','show','greeting')),
   wait_level       TEXT CHECK (wait_level IN ('short','medium','long')),
-  status           TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','paused','closed')),
+  status           TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','paused','closed','upcoming')),
   tags             TEXT,                       -- JSON array
   note             TEXT,
   official_copy    TEXT,
