@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { generateText } from '@/lib/ai/gemini';
 import { parseBody, errorResponse } from '@/lib/validation';
+import { requireUserId } from '@/lib/auth';
 import { readLimit, runWithTable, makeUserDelete } from '@/lib/history';
 
 const PARK_NAMES = {
@@ -18,7 +19,6 @@ const adviceSchema = z.object({
   categories: z.record(z.string(), z.any()).optional(),
 });
 const recordSchema = z.object({
-  userId: z.string().min(1).max(200),
   park: z.string().min(1).max(40),
   visitDate: z.string().max(40).nullish(),
   groupCount: z.coerce.number().int().min(1).max(100).optional(),
@@ -66,7 +66,7 @@ export async function POST(request) {
     const result = await runWithTable(CREATE_SQL, {
       sql: `INSERT INTO budget_records (user_id, park, visit_date, group_count, total_budget, categories_json)
             VALUES (?, ?, ?, ?, ?, ?)`,
-      args: [data.userId, data.park, data.visitDate || null, data.groupCount || 1, data.totalBudget, JSON.stringify(data.categories)],
+      args: [userId, data.park, data.visitDate || null, data.groupCount || 1, data.totalBudget, JSON.stringify(data.categories)],
     });
     return NextResponse.json({ success: true, id: Number(result.lastInsertRowid) });
   } catch (err) {
@@ -76,8 +76,8 @@ export async function POST(request) {
 
 export async function GET(request) {
   const params = request.nextUrl.searchParams;
-  const userId = params.get('userId');
-  if (!userId) return NextResponse.json({ error: 'userId required' }, { status: 400 });
+  const { userId, response } = await requireUserId(request);
+  if (response) return response;
   try {
     const result = await runWithTable(CREATE_SQL, {
       sql: `SELECT id, park, visit_date, group_count, total_budget, categories_json, created_at

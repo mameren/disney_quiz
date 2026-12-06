@@ -13,7 +13,7 @@
     "@google/generative-ai": "^0.24.1",
     "@libsql/client": "^0.17.0",
     "@libsql/kysely-libsql": "^0.4.1",
-    "better-auth": "^1.4.19",
+    "better-auth": "^1.7.29",
     "canvas-confetti": "^1.9.4",
     "next": "^15.5.29",
     "peerjs": "^1.5.5",

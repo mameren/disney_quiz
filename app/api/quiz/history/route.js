@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { parseBody, errorResponse } from '@/lib/validation';
+import { requireUserId } from '@/lib/auth';
 import { runWithTable } from '@/lib/history';
 
 const CREATE_SQL = `CREATE TABLE IF NOT EXISTS quiz_history (
@@ -10,7 +11,6 @@ const CREATE_SQL = `CREATE TABLE IF NOT EXISTS quiz_history (
 
 const count = z.coerce.number().int().min(0).max(1000);
 const schema = z.object({
-  userId: z.string().min(1).max(200),
   genre: z.string().min(1).max(40),
   difficulty: z.coerce.number().int().min(0).max(10),
   correct: count,
@@ -23,7 +23,7 @@ export async function POST(request) {
   try {
     await runWithTable(CREATE_SQL, {
       sql: 'INSERT INTO quiz_history (user_id, genre, difficulty, correct, total) VALUES (?, ?, ?, ?, ?)',
-      args: [data.userId, data.genre, data.difficulty, data.correct, data.total],
+      args: [userId, data.genre, data.difficulty, data.correct, data.total],
     });
     return NextResponse.json({ success: true });
   } catch (err) {
@@ -32,8 +32,8 @@ export async function POST(request) {
 }
 
 export async function GET(request) {
-  const userId = request.nextUrl.searchParams.get('userId');
-  if (!userId) return NextResponse.json({ error: 'userId required' }, { status: 400 });
+  const { userId, response } = await requireUserId(request);
+  if (response) return response;
   try {
     const result = await runWithTable(CREATE_SQL, {
       sql: `SELECT genre, COUNT(*) as plays, SUM(correct) as total_correct, SUM(total) as total_questions

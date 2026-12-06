@@ -21,38 +21,13 @@ export const usePeer = () => {
 
     let cancelled = false;
     // PeerJS touches browser globals, so load it only on the client inside the effect.
-    import('peerjs').then(({ Peer }) => {
+    // ICE servers (incl. TURN credentials) are served by /api/turn from env vars.
+    const loadIce = fetch('/api/turn')
+      .then((res) => (res.ok ? res.json() : { iceServers: [] }))
+      .catch(() => ({ iceServers: [] }));
+    Promise.all([import('peerjs'), loadIce]).then(([{ Peer }, { iceServers }]) => {
     if (cancelled) return;
-    const peer = new Peer(id, {
-      debug: 2,
-      config: {
-        iceServers: [
-          {
-            urls: "stun:stun.relay.metered.ca:80",
-          },
-          {
-            urls: "turn:global.relay.metered.ca:80",
-            username: "48fe852c734bf56dbce20960",
-            credential: "1wy+iDWHJkkrCAwu",
-          },
-          {
-            urls: "turn:global.relay.metered.ca:80?transport=tcp",
-            username: "48fe852c734bf56dbce20960",
-            credential: "1wy+iDWHJkkrCAwu",
-          },
-          {
-            urls: "turn:global.relay.metered.ca:443",
-            username: "48fe852c734bf56dbce20960",
-            credential: "1wy+iDWHJkkrCAwu",
-          },
-          {
-            urls: "turns:global.relay.metered.ca:443?transport=tcp",
-            username: "48fe852c734bf56dbce20960",
-            credential: "1wy+iDWHJkkrCAwu",
-          },
-        ]
-      }
-    });
+    const peer = new Peer(id, { debug: 2, config: { iceServers } });
 
     peer.on('open', (myId) => {
       console.log('My Peer ID is open:', myId);
