@@ -1,5 +1,6 @@
+'use client';
 import React, { useState, useEffect, useCallback } from 'react';
-import { useSession } from '../lib/auth-client';
+import { useSession } from '@/lib/auth-client';
 
 const BUDGET_CATEGORIES = [
   { id: 'ticket',    label: '入園チケット', icon: '🎫', color: '#6366f1' },

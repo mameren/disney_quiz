@@ -6,7 +6,7 @@
  * @param {number} score
  */
 export const saveScore = async (userName, score) => {
-    const res = await fetch('/api/leaderboard', {
+    const res = await fetch('/api/quiz/leaderboard', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: userName || 'Anonymous', score }),
@@ -23,7 +23,7 @@ export const saveScore = async (userName, score) => {
  * @param {number} limitCount
  */
 export const getLeaderboard = async (limitCount = 10) => {
-    const res = await fetch(`/api/leaderboard?limit=${limitCount}`);
+    const res = await fetch(`/api/quiz/leaderboard?limit=${limitCount}`);
     if (!res.ok) {
         throw new Error('Failed to fetch leaderboard');
     }
@@ -42,7 +42,7 @@ export const getLeaderboard = async (limitCount = 10) => {
  * クイズ結果を保存する
  */
 export const saveQuizHistory = async (userId, genre, difficulty, correct, total) => {
-    const res = await fetch('/api/quiz-history', {
+    const res = await fetch('/api/quiz/history', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId, genre, difficulty, correct, total }),
@@ -55,7 +55,7 @@ export const saveQuizHistory = async (userId, genre, difficulty, correct, total)
  * ユーザーのジャンル別正答率を取得する
  */
 export const getQuizHistory = async (userId) => {
-    const res = await fetch(`/api/quiz-history?userId=${encodeURIComponent(userId)}`);
+    const res = await fetch(`/api/quiz/history?userId=${encodeURIComponent(userId)}`);
     if (!res.ok) throw new Error('Failed to fetch quiz history');
     return await res.json();
 };

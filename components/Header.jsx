@@ -1,15 +1,18 @@
+'use client';
 import React, { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { useSession, signOut } from '../lib/auth-client';
+import { usePathname } from 'next/navigation';
+import { useNavigate } from '@/lib/navigation';
+import { useSession, signOut } from '@/lib/auth-client';
 
 export default function Header() {
   const navigate = useNavigate();
-  const location = useLocation();
+  const pathname = usePathname();
   const { data: session } = useSession();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
     { label: '事前準備', path: '/todo' },
+    { label: 'プラン', path: '/plan' },
     { label: 'ルーレット', path: '/roulette' },
     { label: 'クイズ', path: '/quiz' },
     ...(session?.user ? [{ label: '成績', path: '/stats' }] : []),
@@ -27,7 +30,7 @@ export default function Header() {
           {navLinks.map(({ label, path }) => (
             <button
               key={path}
-              className={`nav-link${location.pathname === path ? ' nav-link-active' : ''}`}
+              className={`nav-link${pathname === path ? ' nav-link-active' : ''}`}
               onClick={() => navigate(path)}
             >
               {label}

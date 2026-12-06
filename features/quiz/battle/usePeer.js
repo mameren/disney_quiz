@@ -1,4 +1,4 @@
-import { Peer } from 'peerjs';
+'use client';
 import { useEffect, useState, useRef, useCallback } from 'react';
 
 // Generate a random 6-digit string
@@ -19,6 +19,10 @@ export const usePeer = () => {
     const id = generateShortId();
     console.log('Initializing Peer with ID:', id);
 
+    let cancelled = false;
+    // PeerJS touches browser globals, so load it only on the client inside the effect.
+    import('peerjs').then(({ Peer }) => {
+    if (cancelled) return;
     const peer = new Peer(id, {
       debug: 2,
       config: {
@@ -82,8 +86,10 @@ export const usePeer = () => {
     });
 
     peerRef.current = peer;
+    }).catch((err) => setConnectionError('PeerJSの読み込みに失敗しました: ' + err.message));
 
     return () => {
+      cancelled = true;
       if (peerRef.current) {
         peerRef.current.destroy();
         peerRef.current = null;

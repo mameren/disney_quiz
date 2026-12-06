@@ -1,5 +1,5 @@
 export const savePlanHistory = async (userId, inputs, slots) => {
-  const res = await fetch('/api/plan-history', {
+  const res = await fetch('/api/plan/history', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -18,13 +18,13 @@ export const savePlanHistory = async (userId, inputs, slots) => {
 };
 
 export const getPlanHistory = async (userId, limit = 20) => {
-  const res = await fetch(`/api/plan-history?userId=${encodeURIComponent(userId)}&limit=${limit}`);
+  const res = await fetch(`/api/plan/history?userId=${encodeURIComponent(userId)}&limit=${limit}`);
   if (!res.ok) throw new Error('Failed to fetch plan history');
   return await res.json();
 };
 
 export const deletePlanHistory = async (id, userId) => {
-  const res = await fetch(`/api/plan-history?id=${id}&userId=${encodeURIComponent(userId)}`, {
+  const res = await fetch(`/api/plan/history?id=${id}&userId=${encodeURIComponent(userId)}`, {
     method: 'DELETE',
   });
   if (!res.ok) throw new Error('Failed to delete plan history');

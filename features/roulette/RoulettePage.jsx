@@ -1,10 +1,12 @@
+'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { facilities } from '../data/facilities';
+import { useNavigate } from '@/lib/navigation';
+import { useFacilities } from './useFacilities';
 
 const RoulettePage = () => {
     const navigate = useNavigate();
+    const { facilities } = useFacilities();
     const [park, setPark] = useState('both'); // 'land', 'sea', 'both'
     const [type, setType] = useState('attraction'); // 'attraction', 'restaurant', 'both'
     const [selectedAreas, setSelectedAreas] = useState([]);

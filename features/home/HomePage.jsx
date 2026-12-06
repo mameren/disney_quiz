@@ -1,6 +1,7 @@
+'use client';
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useSession } from '../lib/auth-client';
+import { useNavigate } from '@/lib/navigation';
+import { useSession } from '@/lib/auth-client';
 
 const features = [
   {
@@ -10,6 +11,14 @@ const features = [
     cta: '準備をはじめる →',
     path: '/todo',
     accent: 'rgba(109, 40, 217, 0.45)',
+  },
+  {
+    icon: '🗺️',
+    title: '1日プラン作成',
+    desc: 'グループ・目的・ペースを選ぶだけで、当日のまわり方をAIがスケジュールにしてくれる。',
+    cta: 'プランを作る →',
+    path: '/plan',
+    accent: 'rgba(255, 193, 7, 0.45)',
   },
   {
     icon: '🎡',

@@ -1,6 +1,7 @@
+'use client';
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { authClient } from '../lib/auth-client';
+import { useNavigate } from '@/lib/navigation';
+import { authClient } from '@/lib/auth-client';
 
 export default function AuthPage() {
   const navigate = useNavigate();

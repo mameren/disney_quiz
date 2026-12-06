@@ -1,16 +1,36 @@
-# React + Vite
+# Pocket Jiminy
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ディズニーパーク旅行のおともアプリ（事前準備・1日プラン・ルーレット・クイズ）。
+Next.js 15（App Router）+ React 19 + Better Auth + Turso + Gemini。構成は [docs/architecture.md](docs/architecture.md)。
 
-Currently, two official plugins are available:
+## セットアップ
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
+npm run lint
+```
 
-## React Compiler
+## 環境変数（`.env` / Vercel）
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| 変数 | 用途 |
+|---|---|
+| `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | Turso DB |
+| `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | Better Auth（ローカルは `http://localhost:3000`） |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google ログイン |
+| `GEMINI_API_KEY` | Gemini |
+| `GEMINI_MODEL` | 任意。既定 `gemini-2.5-flash` |
+| `ADMIN_EMAILS` | `/admin` と施設の書き込みAPIを使えるメール（カンマ区切り） |
 
-## Expanding the ESLint configuration
+## DB
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- テーブル定義: `db/schema.sql`（Better Auth 用は `better-auth-schema.sql`）
+- 施設マスタの初期データ投入（upsert）: `npm run seed`（`node --env-file=.env db/seed.mjs`。`db/seed/facilities.json` を投入）
+
+## フォルダ
+
+- `app/` … ルーティングと Route Handlers（`app/api/**/route.js`）
+- `features/<機能>/` … 各画面の中身
+- `components/` … 共通部品、`lib/` … DB・認証・AI・管理者判定・入力チェック
+- `db/` … スキーマと初期データ、`styles/globals.css` … 全体CSS

@@ -1,8 +1,9 @@
+'use client';
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useSession } from '../lib/auth-client';
-import { getQuizHistory } from '../services/quizService';
-import { getPlanHistory, deletePlanHistory } from '../services/planService';
+import { useNavigate } from '@/lib/navigation';
+import { useSession } from '@/lib/auth-client';
+import { getQuizHistory } from '@/features/quiz/quizService';
+import { getPlanHistory, deletePlanHistory } from '@/features/plan/planService';
 
 const GENRE_LABELS = {
   tokyo_resort:    '東京ディズニーリゾート',
